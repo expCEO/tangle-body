@@ -71,6 +71,51 @@
    "line_en": "soft line",
    "sub": "軟線（k = 300 N/m），完好。結果：-17 cm / 8 s。",
    "sub_en": "soft line (k = 300 N/m), intact. Result: -17 cm in 8 s."
+  },
+  {
+   "file": "scene_L1_x10_intact.json",
+   "label": "第 1 層 ×10 · 完好",
+   "label_en": "level 1 ×10 · intact",
+   "line_zh": "尼龍纖維束",
+   "line_en": "nylon fibre bundle",
+   "sub": "81 個小骨、160 根纖維，重新演化的步態。",
+   "sub_en": "81 small bones, 160 fibres, gait re-evolved at this level."
+  },
+  {
+   "file": "scene_L1_x10_cut_30pct.json",
+   "label": "第 1 層 ×10 · 剪 30% 纖維",
+   "label_en": "level 1 ×10 · 30% fibres cut",
+   "line_zh": "尼龍纖維束",
+   "line_en": "nylon fibre bundle",
+   "sub": "第 2 秒隨機剪斷 30% 纖維（紅色）。",
+   "sub_en": "30% of fibres cut at random at 2 s (red)."
+  },
+  {
+   "file": "scene_L2_x100_het0_intact.json",
+   "label": "第 2 層 ×100 · 無離散",
+   "label_en": "level 2 ×100 · uniform",
+   "line_zh": "尼龍纖維束",
+   "line_en": "nylon fibre bundle",
+   "sub": "801 個小骨、1,600 根纖維（畫出 1/10），每個小部件參數相同，沿用第 1 層參數。",
+   "sub_en": "801 small bones, 1,600 fibres (1 in 10 drawn), identical sub-parts, level-1 parameters reused."
+  },
+  {
+   "file": "scene_L2_x100_intact.json",
+   "label": "第 2 層 ×100 · ±15% 離散",
+   "label_en": "level 2 ×100 · ±15% spread",
+   "line_zh": "尼龍纖維束",
+   "line_en": "nylon fibre bundle",
+   "sub": "同上，但每個小部件的質量、剛度、拉力各自隨機 ±15%。",
+   "sub_en": "Same, but each sub-part has its own mass, stiffness and pull, randomly ±15%."
+  },
+  {
+   "file": "scene_L2_x100_cut_30pct.json",
+   "label": "第 2 層 ×100 · 剪 30% 纖維",
+   "label_en": "level 2 ×100 · 30% fibres cut",
+   "line_zh": "尼龍纖維束",
+   "line_en": "nylon fibre bundle",
+   "sub": "±15% 離散，第 2 秒隨機剪斷 30% 纖維。",
+   "sub_en": "±15% spread, 30% of fibres cut at random at 2 s."
   }
  ]
 }

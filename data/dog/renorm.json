@@ -1,0 +1,256 @@
+{
+ "rows": [
+  {
+   "label_zh": "\u539f\u5c3a\u5ea6\uff08\u7b2c 0 \u5c64\uff09",
+   "label_en": "original (level 0)",
+   "size": "9 / 16",
+   "runs": {
+    "intact": {
+     "body": "coarse",
+     "n": 1,
+     "scenario": "intact",
+     "dist_m": 3.213,
+     "speed_m_s": 0.402,
+     "fell": false,
+     "t_fall_s": null
+    },
+    "cut_FL_hip_ext": {
+     "body": "coarse",
+     "n": 1,
+     "scenario": "cut_FL_hip_ext",
+     "dist_m": 1.496,
+     "speed_m_s": 0.187,
+     "fell": false,
+     "t_fall_s": null
+    },
+    "cut_RR_knee": {
+     "body": "coarse",
+     "n": 1,
+     "scenario": "cut_RR_knee",
+     "dist_m": 0.79,
+     "speed_m_s": 0.099,
+     "fell": false,
+     "t_fall_s": null
+    },
+    "cut_30pct": {
+     "body": "coarse",
+     "n": 1,
+     "scenario": "cut_30pct",
+     "dist_m": 0.442,
+     "speed_m_s": 0.055,
+     "fell": false,
+     "t_fall_s": null
+    },
+    "push_20N": {
+     "body": "coarse",
+     "n": 1,
+     "scenario": "push_20N",
+     "dist_m": 0.842,
+     "speed_m_s": 0.105,
+     "fell": true,
+     "t_fall_s": 2.51
+    },
+    "rough": {
+     "body": "coarse",
+     "n": 1,
+     "scenario": "rough",
+     "dist_m": 0.782,
+     "speed_m_s": 0.098,
+     "fell": false,
+     "t_fall_s": null
+    }
+   }
+  },
+  {
+   "label_zh": "\u7b2c 1 \u5c64 \u00d710",
+   "label_en": "level 1 \u00d710",
+   "size": "81 / 160",
+   "runs": {
+    "intact": {
+     "level": "L1_x10",
+     "n": 10,
+     "het": 0.0,
+     "scenario": "intact",
+     "dist_m": 5.267,
+     "speed_m_s": 0.658,
+     "fell": false,
+     "t_fall_s": null,
+     "n_bodies": 81,
+     "n_fibers": 160,
+     "wall_s": 2.4
+    },
+    "cut_FL_hip_ext": {
+     "level": "L1_x10",
+     "n": 10,
+     "het": 0.0,
+     "scenario": "cut_FL_hip_ext",
+     "dist_m": 2.083,
+     "speed_m_s": 0.26,
+     "fell": false,
+     "t_fall_s": null,
+     "n_bodies": 81,
+     "n_fibers": 160,
+     "wall_s": 2.5
+    },
+    "cut_RR_knee": {
+     "level": "L1_x10",
+     "n": 10,
+     "het": 0.0,
+     "scenario": "cut_RR_knee",
+     "dist_m": 1.707,
+     "speed_m_s": 0.213,
+     "fell": false,
+     "t_fall_s": null,
+     "n_bodies": 81,
+     "n_fibers": 160,
+     "wall_s": 2.5
+    },
+    "cut_30pct": {
+     "level": "L1_x10",
+     "n": 10,
+     "het": 0.0,
+     "scenario": "cut_30pct",
+     "dist_m": 1.945,
+     "speed_m_s": 0.243,
+     "fell": true,
+     "t_fall_s": 3.94,
+     "n_bodies": 81,
+     "n_fibers": 160,
+     "wall_s": 2.4
+    },
+    "push_20N": {
+     "level": "L1_x10",
+     "n": 10,
+     "het": 0.0,
+     "scenario": "push_20N",
+     "dist_m": 1.345,
+     "speed_m_s": 0.168,
+     "fell": true,
+     "t_fall_s": 2.39,
+     "n_bodies": 81,
+     "n_fibers": 160,
+     "wall_s": 2.6
+    },
+    "rough": {
+     "level": "L1_x10",
+     "n": 10,
+     "het": 0.0,
+     "scenario": "rough",
+     "dist_m": 0.482,
+     "speed_m_s": 0.06,
+     "fell": true,
+     "t_fall_s": 2.09,
+     "n_bodies": 81,
+     "n_fibers": 160,
+     "wall_s": 2.3
+    }
+   }
+  },
+  {
+   "label_zh": "\u7b2c 2 \u5c64 \u00d7100\uff0c\u7121\u96e2\u6563",
+   "label_en": "level 2 \u00d7100, uniform",
+   "size": "801 / 1,600",
+   "runs": {
+    "intact": {
+     "level": "L2_x100_het0",
+     "n": 100,
+     "het": 0.0,
+     "scenario": "intact",
+     "dist_m": 3.595,
+     "speed_m_s": 0.449,
+     "fell": true,
+     "t_fall_s": 6.69,
+     "n_bodies": 801,
+     "n_fibers": 1600,
+     "wall_s": 280.9
+    }
+   }
+  },
+  {
+   "label_zh": "\u7b2c 2 \u5c64 \u00d7100\uff0c\u00b115% \u96e2\u6563",
+   "label_en": "level 2 \u00d7100, \u00b115% spread",
+   "size": "801 / 1,600",
+   "runs": {
+    "intact": {
+     "level": "L2_x100",
+     "n": 100,
+     "het": 0.15,
+     "scenario": "intact",
+     "dist_m": 1.518,
+     "speed_m_s": 0.19,
+     "fell": true,
+     "t_fall_s": 3.33,
+     "n_bodies": 801,
+     "n_fibers": 1600,
+     "wall_s": 321.6
+    },
+    "cut_RR_knee": {
+     "level": "L2_x100",
+     "n": 100,
+     "het": 0.15,
+     "scenario": "cut_RR_knee",
+     "dist_m": 1.9,
+     "speed_m_s": 0.237,
+     "fell": true,
+     "t_fall_s": 2.94,
+     "n_bodies": 801,
+     "n_fibers": 1600,
+     "wall_s": 323.1
+    },
+    "cut_FL_hip_ext": {
+     "level": "L2_x100",
+     "n": 100,
+     "het": 0.15,
+     "scenario": "cut_FL_hip_ext",
+     "dist_m": 1.582,
+     "speed_m_s": 0.198,
+     "fell": true,
+     "t_fall_s": 2.7,
+     "n_bodies": 801,
+     "n_fibers": 1600,
+     "wall_s": 333.9
+    },
+    "cut_30pct": {
+     "level": "L2_x100",
+     "n": 100,
+     "het": 0.15,
+     "scenario": "cut_30pct",
+     "dist_m": 1.507,
+     "speed_m_s": 0.188,
+     "fell": true,
+     "t_fall_s": 2.56,
+     "n_bodies": 801,
+     "n_fibers": 1600,
+     "wall_s": 334.4
+    },
+    "push_20N": {
+     "level": "L2_x100",
+     "n": 100,
+     "het": 0.15,
+     "scenario": "push_20N",
+     "dist_m": 1.26,
+     "speed_m_s": 0.157,
+     "fell": true,
+     "t_fall_s": 2.4,
+     "n_bodies": 801,
+     "n_fibers": 1600,
+     "wall_s": 310.5
+    },
+    "rough": {
+     "level": "L2_x100",
+     "n": 100,
+     "het": 0.15,
+     "scenario": "rough",
+     "dist_m": 0.505,
+     "speed_m_s": 0.063,
+     "fell": true,
+     "t_fall_s": 2.94,
+     "n_bodies": 801,
+     "n_fibers": 1600,
+     "wall_s": 310.7
+    }
+   }
+  }
+ ],
+ "note": "level 0 and level 1 use gaits evolved at their own scale; level 2 reuses the level-1 parameters unchanged"
+}

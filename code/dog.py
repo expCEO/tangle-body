@@ -116,8 +116,13 @@ def mjcf(line_k=3000.0, f_max=40.0, joint_k=(8.0, 2.5, 2.5), floor_rough=False):
 </mujoco>"""
 
 
-def build(**kw):
-    m = mujoco.MjModel.from_xml_string(mjcf(**kw))
+def build(fine=1, **kw):
+    """fine > 1：複雜化尺度版本（每節骨 = fine 節小骨，每根線 = fine 根纖維），見 dog_fine.py。"""
+    if fine and fine > 1:
+        import dog_fine
+        m = mujoco.MjModel.from_xml_string(dog_fine.mjcf_fine(n=fine, **kw))
+    else:
+        m = mujoco.MjModel.from_xml_string(mjcf(**kw))
     d = mujoco.MjData(m)
     return m, d
 
@@ -153,7 +158,7 @@ _J = {}
 
 def moment_arms(m):
     """數值求 dL/dq：16 根線 × 每腿 (髖, 膝)。只依幾何，與線剛度無關。"""
-    key = id(m)
+    key = (m.ntendon, m.nbody, m.nu, round(float(m.body_mass.sum()), 6), round(float(m.tendon_lengthspring.sum()), 6))
     if key not in _J:
         d = mujoco.MjData(m); set_stand(m, d); L0 = d.ten_length.copy()
         J = np.zeros((m.ntendon, 2 * len(LEGS)))
@@ -213,10 +218,10 @@ def rollout(m, d, p, T=5.0, cut=(), cut_at=None, push=None, record_every=0, sett
         mujoco.mj_step(m, d)
         if k == nset:
             x0 = d.qpos[0]
-        if d.xmat[tid][8] < 0.5 or d.qpos[2] < 0.12 or any(d.contact[i].geom1 in body_geoms or d.contact[i].geom2 in body_geoms for i in range(d.ncon)):
+        if d.xmat[tid][8] < 0.5 or d.qpos[2] < 0.12 or any((d.contact[i].geom1 in body_geoms and m.geom_bodyid[d.contact[i].geom2] == 0) or (d.contact[i].geom2 in body_geoms and m.geom_bodyid[d.contact[i].geom1] == 0) for i in range(d.ncon)):
             if not fell:
                 t_fall = t
-            fell = True                                   # 軀幹傾斜 >60°、貼地，或軀幹/頭撞地 = 跌倒
+            fell = True                                   # 軀幹傾斜 >60°、貼地，或軀幹/頭碰到地面（不算碰到自己的腿）= 跌倒
             if stop_on_fall:
                 break
         if record_every and k % record_every == 0:
@@ -275,6 +280,17 @@ def train(kw, gens=40, pop=24, sigma=0.08, lr=0.25, T=4.0, seed=0, workers=4, lo
     return LO + finals[j] * span, scores[j]
 
 
+def write_scene(path, m, scenario, line, line_k, p, rk, rec):
+    json.dump(dict(scenario=scenario, line=line, line_k=line_k, params=np.asarray(p).tolist(), dt=0.02,
+                   bodies=[m.body(i).name for i in range(1, m.nbody)],
+                   geoms=[dict(name=m.geom(i).name, body=int(m.geom_bodyid[i]) - 1, type=int(m.geom_type[i]), size=m.geom_size[i].round(4).tolist(),
+                               pos=m.geom_pos[i].round(4).tolist(), quat=m.geom_quat[i].round(4).tolist(), rgba=m.geom_rgba[i].round(3).tolist())
+                          for i in range(m.ngeom)],
+                   tendons=[m.tendon(i).name for i in range(m.ntendon)], cut=list(rk.get("cut", ())), cut_at=rk.get("cut_at"),
+                   push=rk.get("push"), f_max=float(-m.actuator_forcerange[0][0]), frames=rec),
+              open(path, "w"), separators=(",", ":"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("mode", choices=["check", "train", "eval", "all"])
@@ -323,14 +339,7 @@ def main():
             res["eval"].append(dict(line=nm, line_k=k, scenario=sn, dist_m=round(dist, 3), speed_m_s=round(dist / 8.0, 3), fell=fell, t_fall_s=round(tf, 2) if fell else None,
                                     mean_tension_N=round(float(np.mean([np.mean(r["force"]) for r in rec[-200:]])), 2)))
             log(json.dumps(res["eval"][-1]))
-            json.dump(dict(scenario=sn, line=nm, line_k=k, params=p.tolist(), dt=0.02,
-                           bodies=[m.body(i).name for i in range(1, m.nbody)],
-                           geoms=[dict(name=m.geom(i).name, body=int(m.geom_bodyid[i]) - 1, type=int(m.geom_type[i]), size=m.geom_size[i].round(4).tolist(),
-                                       pos=m.geom_pos[i].round(4).tolist(), quat=m.geom_quat[i].round(4).tolist(), rgba=m.geom_rgba[i].round(3).tolist())
-                                  for i in range(m.ngeom)],
-                           tendons=[m.tendon(i).name for i in range(m.ntendon)], cut=list(rk.get("cut", ())), cut_at=rk.get("cut_at"),
-                           push=rk.get("push"), frames=rec),
-                      open(os.path.join(a.out, f"scene_{nm}_{sn}.json"), "w"))
+            write_scene(os.path.join(a.out, f"scene_{nm}_{sn}.json"), m, sn, nm, k, p, rk, rec)
             json.dump(res, open(os.path.join(a.out, "dog_result.json"), "w"), indent=1)
 
 
