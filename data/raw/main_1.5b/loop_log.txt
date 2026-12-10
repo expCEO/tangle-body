@@ -1,0 +1,38 @@
+devices [CudaDevice(id=0)]  sizes [1000]
+[body n=1000] {"n_muscles": 1000, "regions": 24, "babble_samples": 384, "forward_err_mm": 0.74, "forward_spread_mm": 10.09, "workspace_mm": [[-1.4, 3.2], [-1.5, 2.2], [1.6, 33.8]], "residual_tip_speed_mm_s": 12.31, "prep_s": 10.5}
+  sec 1/15  llm 6.2s  sim 2.3s
+  sec 2/15  llm 7.8s  sim 3.1s
+  sec 3/15  llm 9.5s  sim 3.8s
+  sec 4/15  llm 11.6s  sim 4.6s
+  sec 5/15  llm 13.2s  sim 5.4s
+  sec 6/15  llm 14.9s  sim 6.1s
+  sec 7/15  llm 16.7s  sim 6.9s
+  sec 8/15  llm 18.4s  sim 7.6s
+  sec 9/15  llm 19.8s  sim 8.4s
+  sec 10/15  llm 21.1s  sim 9.2s
+  sec 11/15  llm 22.1s  sim 9.9s
+  sec 12/15  llm 23.0s  sim 10.7s
+  sec 13/15  llm 24.0s  sim 11.4s
+  sec 14/15  llm 24.9s  sim 12.2s
+  sec 15/15  llm 25.9s  sim 12.9s
+  n=1000 rectangle closed  ok  {"score_mm": 6.89, "scale_mm": 10.44, "rel": 0.66, "final_mm": 19.52}
+  n=1000 rectangle open    ok  {"score_mm": 4.18, "scale_mm": 10.44, "rel": 0.4, "final_mm": 19.32}
+  n=1000 triangle  closed  ok  {"score_mm": 1.3, "scale_mm": 6.43, "rel": 0.202, "final_mm": 0.12}
+  n=1000 triangle  open    ok  {"score_mm": 0.68, "scale_mm": 6.43, "rel": 0.106, "final_mm": 1.88}
+  n=1000 beacons   closed  ok  {"score_mm": 14.14, "scale_mm": 18.65, "rel": 0.758, "final_mm": 27.54}
+  n=1000 beacons   open    ok  {"score_mm": 4.43, "scale_mm": 18.65, "rel": 0.238, "final_mm": 8.28}
+  n=1000 zigzag    closed  ok  {"score_mm": 8.6, "scale_mm": 17.08, "rel": 0.504, "final_mm": 2.85}
+  n=1000 zigzag    open    ok  {"score_mm": 4.21, "scale_mm": 17.08, "rel": 0.246, "final_mm": 0.11}
+  n=1000 hold      closed  ok  {"score_mm": 0.05, "scale_mm": 5.49, "rel": 0.008, "final_mm": 0.11}
+  n=1000 hold      open    ok  {"score_mm": 0.06, "scale_mm": 5.49, "rel": 0.011, "final_mm": 0.11}
+  n=1000 rectangle closed  cut {"score_mm": 4.49, "scale_mm": 10.44, "rel": 0.43, "final_mm": 5.46}
+  n=1000 rectangle open    cut {"score_mm": 0.94, "scale_mm": 10.44, "rel": 0.09, "final_mm": 7.38}
+  n=1000 triangle  closed  cut {"score_mm": 1.34, "scale_mm": 6.43, "rel": 0.208, "final_mm": 9.65}
+  n=1000 triangle  open    cut {"score_mm": 1.03, "scale_mm": 6.43, "rel": 0.16, "final_mm": 4.25}
+  n=1000 beacons   closed  cut {"score_mm": 3.39, "scale_mm": 18.65, "rel": 0.182, "final_mm": 12.22}
+  n=1000 beacons   open    cut {"score_mm": 2.8, "scale_mm": 18.65, "rel": 0.15, "final_mm": 8.22}
+  n=1000 zigzag    closed  cut {"score_mm": 8.14, "scale_mm": 17.08, "rel": 0.477, "final_mm": 4.72}
+  n=1000 zigzag    open    cut {"score_mm": 3.35, "scale_mm": 17.08, "rel": 0.196, "final_mm": 2.63}
+  n=1000 hold      closed  cut {"score_mm": 0.07, "scale_mm": 5.49, "rel": 0.012, "final_mm": 15.8}
+  n=1000 hold      open    cut {"score_mm": 0.09, "scale_mm": 5.49, "rel": 0.016, "final_mm": 14.54}
+done in 95.6s

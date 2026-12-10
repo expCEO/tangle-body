@@ -1,0 +1,65 @@
+[
+ {
+  "n": 1000,
+  "batch": 1,
+  "wall_per_100ms": 0.0327,
+  "realtime_x": 3.06,
+  "muscle_steps_per_s": 30600000.0
+ },
+ {
+  "n": 1000,
+  "batch": 8,
+  "wall_per_100ms": 0.0536,
+  "realtime_x": 14.92,
+  "muscle_steps_per_s": 149000000.0
+ },
+ {
+  "n": 1000,
+  "batch": 32,
+  "wall_per_100ms": 0.1164,
+  "realtime_x": 27.49,
+  "muscle_steps_per_s": 275000000.0
+ },
+ {
+  "n": 4000,
+  "batch": 1,
+  "wall_per_100ms": 0.0388,
+  "realtime_x": 2.58,
+  "muscle_steps_per_s": 103000000.0
+ },
+ {
+  "n": 4000,
+  "batch": 8,
+  "wall_per_100ms": 0.1001,
+  "realtime_x": 7.99,
+  "muscle_steps_per_s": 320000000.0
+ },
+ {
+  "n": 4000,
+  "batch": 32,
+  "wall_per_100ms": 0.5069,
+  "realtime_x": 6.31,
+  "muscle_steps_per_s": 253000000.0
+ },
+ {
+  "n": 10000,
+  "batch": 1,
+  "wall_per_100ms": 0.0486,
+  "realtime_x": 2.06,
+  "muscle_steps_per_s": 206000000.0
+ },
+ {
+  "n": 10000,
+  "batch": 8,
+  "wall_per_100ms": 0.2703,
+  "realtime_x": 2.96,
+  "muscle_steps_per_s": 296000000.0
+ },
+ {
+  "n": 10000,
+  "batch": 32,
+  "wall_per_100ms": 2.1393,
+  "realtime_x": 1.5,
+  "muscle_steps_per_s": 150000000.0
+ }
+]

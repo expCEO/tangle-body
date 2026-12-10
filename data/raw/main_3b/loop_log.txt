@@ -1,0 +1,178 @@
+devices [CudaDevice(id=0)]  sizes [1000, 4000, 10000]
+[body n=1000] {"n_muscles": 1000, "regions": 24, "babble_samples": 384, "forward_err_mm": 0.74, "forward_spread_mm": 10.09, "workspace_mm": [[-1.4, 3.2], [-1.5, 2.2], [1.6, 33.8]], "residual_tip_speed_mm_s": 12.31, "prep_s": 10.3}
+  sec 1/15  llm 12.7s  sim 4.8s
+  sec 2/15  llm 15.6s  sim 6.3s
+  sec 3/15  llm 18.6s  sim 7.8s
+  sec 4/15  llm 22.2s  sim 9.3s
+  sec 5/15  llm 25.9s  sim 10.8s
+  sec 6/15  llm 30.3s  sim 12.3s
+  sec 7/15  llm 34.4s  sim 13.8s
+  sec 8/15  llm 38.6s  sim 15.3s
+  sec 9/15  llm 42.5s  sim 16.8s
+  sec 10/15  llm 46.3s  sim 18.3s
+  sec 11/15  llm 50.2s  sim 19.7s
+  sec 12/15  llm 54.0s  sim 21.2s
+  sec 13/15  llm 58.4s  sim 22.7s
+  sec 14/15  llm 62.4s  sim 24.2s
+  sec 15/15  llm 66.6s  sim 25.7s
+  n=1000 rectangle oracle  ok  {"score_mm": 8.28, "scale_mm": 10.44, "rel": 0.792, "final_mm": 0.1}
+  n=1000 rectangle open    ok  {"score_mm": 8.36, "scale_mm": 10.44, "rel": 0.8, "final_mm": 0.17}
+  n=1000 rectangle closed  ok  {"score_mm": 3.94, "scale_mm": 10.44, "rel": 0.377, "final_mm": 19.79}
+  n=1000 rectangle none    ok  {"score_mm": 14.75, "scale_mm": 10.44, "rel": 1.412, "final_mm": 7.63}
+  n=1000 triangle  oracle  ok  {"score_mm": 1.04, "scale_mm": 6.43, "rel": 0.163, "final_mm": 1.31}
+  n=1000 triangle  open    ok  {"score_mm": 1.25, "scale_mm": 6.43, "rel": 0.194, "final_mm": 2.74}
+  n=1000 triangle  closed  ok  {"score_mm": 1.18, "scale_mm": 6.43, "rel": 0.183, "final_mm": 1.82}
+  n=1000 triangle  none    ok  {"score_mm": 16.58, "scale_mm": 6.43, "rel": 2.58, "final_mm": 17.3}
+  n=1000 beacons   oracle  ok  {"score_mm": 0.65, "scale_mm": 18.65, "rel": 0.035, "final_mm": 1.36}
+  n=1000 beacons   open    ok  {"score_mm": 0.69, "scale_mm": 18.65, "rel": 0.037, "final_mm": 1.78}
+  n=1000 beacons   closed  ok  {"score_mm": 0.6, "scale_mm": 18.65, "rel": 0.032, "final_mm": 2.46}
+  n=1000 beacons   none    ok  {"score_mm": 12.74, "scale_mm": 18.65, "rel": 0.683, "final_mm": 1.24}
+  n=1000 zigzag    oracle  ok  {"score_mm": 4.21, "scale_mm": 17.08, "rel": 0.246, "final_mm": 0.09}
+  n=1000 zigzag    open    ok  {"score_mm": 4.21, "scale_mm": 17.08, "rel": 0.247, "final_mm": 0.11}
+  n=1000 zigzag    closed  ok  {"score_mm": 0.64, "scale_mm": 17.08, "rel": 0.038, "final_mm": 19.76}
+  n=1000 zigzag    none    ok  {"score_mm": 14.71, "scale_mm": 17.08, "rel": 0.862, "final_mm": 7.82}
+  n=1000 hold      oracle  ok  {"score_mm": 0.08, "scale_mm": 5.49, "rel": 0.014, "final_mm": 0.1}
+  n=1000 hold      open    ok  {"score_mm": 0.89, "scale_mm": 5.49, "rel": 0.162, "final_mm": 2.85}
+  n=1000 hold      closed  ok  {"score_mm": 0.08, "scale_mm": 5.49, "rel": 0.015, "final_mm": 0.15}
+  n=1000 hold      none    ok  {"score_mm": 26.26, "scale_mm": 5.49, "rel": 4.78, "final_mm": 26.88}
+  n=1000 rectangle oracle  cut {"score_mm": 7.09, "scale_mm": 10.44, "rel": 0.679, "final_mm": 1.33}
+  n=1000 rectangle open    cut {"score_mm": 6.46, "scale_mm": 10.44, "rel": 0.619, "final_mm": 3.77}
+  n=1000 rectangle closed  cut {"score_mm": 0.83, "scale_mm": 10.44, "rel": 0.08, "final_mm": 5.84}
+  n=1000 rectangle none    cut {"score_mm": 13.35, "scale_mm": 10.44, "rel": 1.278, "final_mm": 9.03}
+  n=1000 triangle  oracle  cut {"score_mm": 1.57, "scale_mm": 6.43, "rel": 0.245, "final_mm": 8.46}
+  n=1000 triangle  open    cut {"score_mm": 1.27, "scale_mm": 6.43, "rel": 0.198, "final_mm": 7.5}
+  n=1000 triangle  closed  cut {"score_mm": 2.55, "scale_mm": 6.43, "rel": 0.397, "final_mm": 10.11}
+  n=1000 triangle  none    cut {"score_mm": 15.51, "scale_mm": 6.43, "rel": 2.413, "final_mm": 16.7}
+  n=1000 beacons   oracle  cut {"score_mm": 0.65, "scale_mm": 18.65, "rel": 0.035, "final_mm": 7.03}
+  n=1000 beacons   open    cut {"score_mm": 0.69, "scale_mm": 18.65, "rel": 0.037, "final_mm": 2.59}
+  n=1000 beacons   closed  cut {"score_mm": 0.6, "scale_mm": 18.65, "rel": 0.032, "final_mm": 3.13}
+  n=1000 beacons   none    cut {"score_mm": 11.65, "scale_mm": 18.65, "rel": 0.625, "final_mm": 2.11}
+  n=1000 zigzag    oracle  cut {"score_mm": 3.65, "scale_mm": 17.08, "rel": 0.214, "final_mm": 2.3}
+  n=1000 zigzag    open    cut {"score_mm": 3.11, "scale_mm": 17.08, "rel": 0.182, "final_mm": 5.66}
+  n=1000 zigzag    closed  cut {"score_mm": 2.97, "scale_mm": 17.08, "rel": 0.174, "final_mm": 4.78}
+  n=1000 zigzag    none    cut {"score_mm": 13.46, "scale_mm": 17.08, "rel": 0.788, "final_mm": 8.99}
+  n=1000 hold      oracle  cut {"score_mm": 0.06, "scale_mm": 5.49, "rel": 0.012, "final_mm": 12.7}
+  n=1000 hold      open    cut {"score_mm": 1.92, "scale_mm": 5.49, "rel": 0.35, "final_mm": 14.28}
+  n=1000 hold      closed  cut {"score_mm": 1.23, "scale_mm": 5.49, "rel": 0.224, "final_mm": 16.07}
+  n=1000 hold      none    cut {"score_mm": 24.84, "scale_mm": 5.49, "rel": 4.522, "final_mm": 28.29}
+  recorded scene {"name": "rectangle-1000-closed-ok", "frames": 750, "bytes": 5250000}
+  recorded scene {"name": "beacons-1000-closed-ok", "frames": 750, "bytes": 5250000}
+  recorded scene {"name": "rectangle-1000-closed-cut", "frames": 750, "bytes": 5250000}
+  recorded scene {"name": "beacons-1000-closed-cut", "frames": 750, "bytes": 5250000}
+[body n=4000] {"n_muscles": 4000, "regions": 24, "babble_samples": 384, "forward_err_mm": 0.76, "forward_spread_mm": 11.19, "workspace_mm": [[-1.4, 1.0], [-0.6, 1.4], [-6.1, 29.5]], "residual_tip_speed_mm_s": 24.9, "prep_s": 39.2}
+  sec 1/15  llm 12.2s  sim 8.2s
+  sec 2/15  llm 14.9s  sim 14.9s
+  sec 3/15  llm 18.1s  sim 21.5s
+  sec 4/15  llm 21.7s  sim 28.2s
+  sec 5/15  llm 25.4s  sim 34.9s
+  sec 6/15  llm 29.4s  sim 41.6s
+  sec 7/15  llm 33.1s  sim 48.4s
+  sec 8/15  llm 36.9s  sim 55.1s
+  sec 9/15  llm 41.1s  sim 61.8s
+  sec 10/15  llm 45.4s  sim 68.5s
+  sec 11/15  llm 49.3s  sim 75.2s
+  sec 12/15  llm 52.9s  sim 81.9s
+  sec 13/15  llm 56.5s  sim 88.6s
+  sec 14/15  llm 60.3s  sim 95.3s
+  sec 15/15  llm 64.2s  sim 102.0s
+  n=4000 rectangle oracle  ok  {"score_mm": 0.9, "scale_mm": 9.39, "rel": 0.096, "final_mm": 2.76}
+  n=4000 rectangle open    ok  {"score_mm": 8.65, "scale_mm": 9.39, "rel": 0.921, "final_mm": 1.51}
+  n=4000 rectangle closed  ok  {"score_mm": 4.28, "scale_mm": 9.39, "rel": 0.456, "final_mm": 12.18}
+  n=4000 rectangle none    ok  {"score_mm": 9.39, "scale_mm": 9.39, "rel": 1.0, "final_mm": 2.45}
+  n=4000 triangle  oracle  ok  {"score_mm": 1.0, "scale_mm": 3.96, "rel": 0.254, "final_mm": 2.29}
+  n=4000 triangle  open    ok  {"score_mm": 0.78, "scale_mm": 3.96, "rel": 0.198, "final_mm": 2.89}
+  n=4000 triangle  closed  ok  {"score_mm": 0.84, "scale_mm": 3.96, "rel": 0.211, "final_mm": 2.9}
+  n=4000 triangle  none    ok  {"score_mm": 8.53, "scale_mm": 3.96, "rel": 2.155, "final_mm": 12.09}
+  n=4000 beacons   oracle  ok  {"score_mm": 2.59, "scale_mm": 16.57, "rel": 0.156, "final_mm": 2.73}
+  n=4000 beacons   open    ok  {"score_mm": 2.39, "scale_mm": 16.57, "rel": 0.144, "final_mm": 2.6}
+  n=4000 beacons   closed  ok  {"score_mm": 3.5, "scale_mm": 16.57, "rel": 0.211, "final_mm": 2.01}
+  n=4000 beacons   none    ok  {"score_mm": 7.18, "scale_mm": 16.57, "rel": 0.433, "final_mm": 1.66}
+  n=4000 zigzag    oracle  ok  {"score_mm": 0.86, "scale_mm": 17.38, "rel": 0.049, "final_mm": 2.26}
+  n=4000 zigzag    open    ok  {"score_mm": 3.89, "scale_mm": 17.38, "rel": 0.224, "final_mm": 1.96}
+  n=4000 zigzag    closed  ok  {"score_mm": 6.41, "scale_mm": 17.38, "rel": 0.369, "final_mm": 8.66}
+  n=4000 zigzag    none    ok  {"score_mm": 8.29, "scale_mm": 17.38, "rel": 0.477, "final_mm": 1.98}
+  n=4000 hold      oracle  ok  {"score_mm": 0.99, "scale_mm": 4.48, "rel": 0.221, "final_mm": 2.73}
+  n=4000 hold      open    ok  {"score_mm": 0.97, "scale_mm": 4.48, "rel": 0.217, "final_mm": 3.71}
+  n=4000 hold      closed  ok  {"score_mm": 1.23, "scale_mm": 4.48, "rel": 0.276, "final_mm": 3.44}
+  n=4000 hold      none    ok  {"score_mm": 19.3, "scale_mm": 4.48, "rel": 4.31, "final_mm": 22.53}
+  n=4000 rectangle oracle  cut {"score_mm": 0.9, "scale_mm": 9.39, "rel": 0.096, "final_mm": 5.21}
+  n=4000 rectangle open    cut {"score_mm": 0.96, "scale_mm": 9.39, "rel": 0.102, "final_mm": 3.5}
+  n=4000 rectangle closed  cut {"score_mm": 9.17, "scale_mm": 9.39, "rel": 0.977, "final_mm": 3.23}
+  n=4000 rectangle none    cut {"score_mm": 7.5, "scale_mm": 9.39, "rel": 0.799, "final_mm": 3.31}
+  n=4000 triangle  oracle  cut {"score_mm": 0.89, "scale_mm": 3.96, "rel": 0.224, "final_mm": 16.69}
+  n=4000 triangle  open    cut {"score_mm": 2.23, "scale_mm": 3.96, "rel": 0.563, "final_mm": 13.71}
+  n=4000 triangle  closed  cut {"score_mm": 1.07, "scale_mm": 3.96, "rel": 0.27, "final_mm": 12.8}
+  n=4000 triangle  none    cut {"score_mm": 8.34, "scale_mm": 3.96, "rel": 2.105, "final_mm": 12.84}
+  n=4000 beacons   oracle  cut {"score_mm": 1.75, "scale_mm": 16.57, "rel": 0.105, "final_mm": 3.77}
+  n=4000 beacons   open    cut {"score_mm": 2.43, "scale_mm": 16.57, "rel": 0.147, "final_mm": 3.68}
+  n=4000 beacons   closed  cut {"score_mm": 3.19, "scale_mm": 16.57, "rel": 0.193, "final_mm": 4.26}
+  n=4000 beacons   none    cut {"score_mm": 8.46, "scale_mm": 16.57, "rel": 0.51, "final_mm": 6.11}
+  n=4000 zigzag    oracle  cut {"score_mm": 4.48, "scale_mm": 17.38, "rel": 0.258, "final_mm": 3.84}
+  n=4000 zigzag    open    cut {"score_mm": 4.08, "scale_mm": 17.38, "rel": 0.234, "final_mm": 5.1}
+  n=4000 zigzag    closed  cut {"score_mm": 3.18, "scale_mm": 17.38, "rel": 0.183, "final_mm": 4.2}
+  n=4000 zigzag    none    cut {"score_mm": 8.33, "scale_mm": 17.38, "rel": 0.479, "final_mm": 4.46}
+  n=4000 hold      oracle  cut {"score_mm": 1.07, "scale_mm": 4.48, "rel": 0.238, "final_mm": 18.11}
+  n=4000 hold      open    cut {"score_mm": 1.64, "scale_mm": 4.48, "rel": 0.367, "final_mm": 28.64}
+  n=4000 hold      closed  cut {"score_mm": 3.63, "scale_mm": 4.48, "rel": 0.811, "final_mm": 24.46}
+  n=4000 hold      none    cut {"score_mm": 16.48, "scale_mm": 4.48, "rel": 3.679, "final_mm": 28.2}
+  recorded scene {"name": "beacons-4000-closed-ok", "frames": 375, "bytes": 10500000}
+  recorded scene {"name": "beacons-4000-closed-cut", "frames": 375, "bytes": 10500000}
+[body n=10000] {"n_muscles": 10000, "regions": 24, "babble_samples": 384, "forward_err_mm": 0.72, "forward_spread_mm": 11.62, "workspace_mm": [[0.1, 1.3], [-1.5, -0.3], [-34.3, 2.5]], "residual_tip_speed_mm_s": 69.42, "prep_s": 174.2}
+  sec 1/15  llm 11.0s  sim 31.5s
+  sec 2/15  llm 13.8s  sim 61.3s
+  sec 3/15  llm 16.8s  sim 91.0s
+  sec 4/15  llm 20.6s  sim 120.8s
+  sec 5/15  llm 24.2s  sim 150.6s
+  sec 6/15  llm 28.2s  sim 180.3s
+  sec 7/15  llm 32.4s  sim 210.1s
+  sec 8/15  llm 36.5s  sim 239.8s
+  sec 9/15  llm 40.6s  sim 269.6s
+  sec 10/15  llm 45.0s  sim 299.4s
+  sec 11/15  llm 49.2s  sim 329.1s
+  sec 12/15  llm 53.4s  sim 358.9s
+  sec 13/15  llm 58.1s  sim 388.6s
+  sec 14/15  llm 62.4s  sim 418.4s
+  sec 15/15  llm 66.7s  sim 448.1s
+  n=10000 rectangle oracle  ok  {"score_mm": 2.89, "scale_mm": 14.51, "rel": 0.199, "final_mm": 8.99}
+  n=10000 rectangle open    ok  {"score_mm": 2.57, "scale_mm": 14.51, "rel": 0.177, "final_mm": 6.85}
+  n=10000 rectangle closed  ok  {"score_mm": 5.0, "scale_mm": 14.51, "rel": 0.345, "final_mm": 6.52}
+  n=10000 rectangle none    ok  {"score_mm": 10.95, "scale_mm": 14.51, "rel": 0.755, "final_mm": 21.35}
+  n=10000 triangle  oracle  ok  {"score_mm": 2.6, "scale_mm": 4.54, "rel": 0.574, "final_mm": 6.93}
+  n=10000 triangle  open    ok  {"score_mm": 2.55, "scale_mm": 4.54, "rel": 0.562, "final_mm": 6.66}
+  n=10000 triangle  closed  ok  {"score_mm": 2.22, "scale_mm": 4.54, "rel": 0.49, "final_mm": 7.91}
+  n=10000 triangle  none    ok  {"score_mm": 5.87, "scale_mm": 4.54, "rel": 1.292, "final_mm": 16.18}
+  n=10000 beacons   oracle  ok  {"score_mm": 2.76, "scale_mm": 13.54, "rel": 0.204, "final_mm": 11.19}
+  n=10000 beacons   open    ok  {"score_mm": 2.8, "scale_mm": 13.54, "rel": 0.207, "final_mm": 7.35}
+  n=10000 beacons   closed  ok  {"score_mm": 2.81, "scale_mm": 13.54, "rel": 0.207, "final_mm": 27.67}
+  n=10000 beacons   none    ok  {"score_mm": 5.87, "scale_mm": 13.54, "rel": 0.434, "final_mm": 7.31}
+  n=10000 zigzag    oracle  ok  {"score_mm": 4.91, "scale_mm": 23.08, "rel": 0.213, "final_mm": 6.89}
+  n=10000 zigzag    open    ok  {"score_mm": 9.1, "scale_mm": 23.08, "rel": 0.394, "final_mm": 28.42}
+  n=10000 zigzag    closed  ok  {"score_mm": 10.89, "scale_mm": 23.08, "rel": 0.472, "final_mm": 22.12}
+  n=10000 zigzag    none    ok  {"score_mm": 14.03, "scale_mm": 23.08, "rel": 0.608, "final_mm": 27.84}
+  n=10000 hold      oracle  ok  {"score_mm": 2.89, "scale_mm": 1.0, "rel": 2.883, "final_mm": 4.82}
+  n=10000 hold      open    ok  {"score_mm": 3.25, "scale_mm": 1.0, "rel": 3.235, "final_mm": 8.57}
+  n=10000 hold      closed  ok  {"score_mm": 2.79, "scale_mm": 1.0, "rel": 2.78, "final_mm": 4.56}
+  n=10000 hold      none    ok  {"score_mm": 2.7, "scale_mm": 1.0, "rel": 2.694, "final_mm": 6.86}
+  n=10000 rectangle oracle  cut {"score_mm": 2.97, "scale_mm": 14.51, "rel": 0.205, "final_mm": 84.26}
+  n=10000 rectangle open    cut {"score_mm": 2.92, "scale_mm": 14.51, "rel": 0.201, "final_mm": 82.94}
+  n=10000 rectangle closed  cut {"score_mm": 8.13, "scale_mm": 14.51, "rel": 0.56, "final_mm": 73.83}
+  n=10000 rectangle none    cut {"score_mm": 21.6, "scale_mm": 14.51, "rel": 1.488, "final_mm": 67.82}
+  n=10000 triangle  oracle  cut {"score_mm": 2.6, "scale_mm": 4.54, "rel": 0.574, "final_mm": 85.56}
+  n=10000 triangle  open    cut {"score_mm": 2.55, "scale_mm": 4.54, "rel": 0.562, "final_mm": 87.66}
+  n=10000 triangle  closed  cut {"score_mm": 2.22, "scale_mm": 4.54, "rel": 0.49, "final_mm": 78.89}
+  n=10000 triangle  none    cut {"score_mm": 5.94, "scale_mm": 4.54, "rel": 1.309, "final_mm": 71.86}
+  n=10000 beacons   oracle  cut {"score_mm": 2.68, "scale_mm": 13.54, "rel": 0.198, "final_mm": 102.51}
+  n=10000 beacons   open    cut {"score_mm": 2.81, "scale_mm": 13.54, "rel": 0.208, "final_mm": 101.03}
+  n=10000 beacons   closed  cut {"score_mm": 2.82, "scale_mm": 13.54, "rel": 0.208, "final_mm": 91.61}
+  n=10000 beacons   none    cut {"score_mm": 16.2, "scale_mm": 13.54, "rel": 1.197, "final_mm": 87.19}
+  n=10000 zigzag    oracle  cut {"score_mm": 5.11, "scale_mm": 23.08, "rel": 0.221, "final_mm": 67.65}
+  n=10000 zigzag    open    cut {"score_mm": 10.82, "scale_mm": 23.08, "rel": 0.469, "final_mm": 62.99}
+  n=10000 zigzag    closed  cut {"score_mm": 6.6, "scale_mm": 23.08, "rel": 0.286, "final_mm": 80.44}
+  n=10000 zigzag    none    cut {"score_mm": 20.68, "scale_mm": 23.08, "rel": 0.896, "final_mm": 77.73}
+  n=10000 hold      oracle  cut {"score_mm": 3.05, "scale_mm": 1.0, "rel": 3.04, "final_mm": 94.76}
+  n=10000 hold      open    cut {"score_mm": 3.37, "scale_mm": 1.0, "rel": 3.353, "final_mm": 100.46}
+  n=10000 hold      closed  cut {"score_mm": 3.27, "scale_mm": 1.0, "rel": 3.261, "final_mm": 101.55}
+  n=10000 hold      none    cut {"score_mm": 2.59, "scale_mm": 1.0, "rel": 2.583, "final_mm": 96.53}
+  recorded scene {"name": "beacons-10000-closed-ok", "frames": 250, "bytes": 17500000}
+  recorded scene {"name": "beacons-10000-closed-cut", "frames": 250, "bytes": 17500000}
+done in 1072.6s

@@ -1,0 +1,28 @@
+devices [CudaDevice(id=0)]  sizes [1000]
+[body n=1000] {"n_muscles": 1000, "regions": 4, "babble_samples": 384, "forward_err_mm": 0.44, "forward_spread_mm": 12.23, "workspace_mm": [[-2.7, 4.5], [-1.8, 1.8], [-0.2, 38.9]], "residual_tip_speed_mm_s": 14.45, "prep_s": 11.5}
+  sec 1/15  llm 0.0s  sim 2.2s
+  sec 2/15  llm 0.0s  sim 2.6s
+  sec 3/15  llm 0.0s  sim 3.1s
+  sec 4/15  llm 0.0s  sim 3.5s
+  sec 5/15  llm 0.0s  sim 3.9s
+  sec 6/15  llm 0.0s  sim 4.3s
+  sec 7/15  llm 0.0s  sim 4.7s
+  sec 8/15  llm 0.0s  sim 5.2s
+  sec 9/15  llm 0.0s  sim 5.6s
+  sec 10/15  llm 0.0s  sim 6.0s
+  sec 11/15  llm 0.0s  sim 6.4s
+  sec 12/15  llm 0.0s  sim 6.8s
+  sec 13/15  llm 0.0s  sim 7.3s
+  sec 14/15  llm 0.0s  sim 7.7s
+  sec 15/15  llm 0.0s  sim 8.1s
+  n=1000 rectangle oracle  ok  {"score_mm": 9.79, "scale_mm": 12.67, "rel": 0.772, "final_mm": 1.46}
+  n=1000 triangle  oracle  ok  {"score_mm": 1.28, "scale_mm": 7.45, "rel": 0.171, "final_mm": 2.27}
+  n=1000 beacons   oracle  ok  {"score_mm": 1.72, "scale_mm": 21.6, "rel": 0.08, "final_mm": 2.04}
+  n=1000 zigzag    oracle  ok  {"score_mm": 4.81, "scale_mm": 20.36, "rel": 0.236, "final_mm": 1.0}
+  n=1000 hold      oracle  ok  {"score_mm": 0.99, "scale_mm": 6.25, "rel": 0.159, "final_mm": 4.08}
+  n=1000 rectangle oracle  cut {"score_mm": 1.58, "scale_mm": 12.67, "rel": 0.125, "final_mm": 2.65}
+  n=1000 triangle  oracle  cut {"score_mm": 1.39, "scale_mm": 7.45, "rel": 0.187, "final_mm": 8.01}
+  n=1000 beacons   oracle  cut {"score_mm": 1.72, "scale_mm": 21.6, "rel": 0.08, "final_mm": 9.56}
+  n=1000 zigzag    oracle  cut {"score_mm": 3.77, "scale_mm": 20.36, "rel": 0.185, "final_mm": 6.22}
+  n=1000 hold      oracle  cut {"score_mm": 1.22, "scale_mm": 6.25, "rel": 0.195, "final_mm": 24.26}
+done in 20.3s
