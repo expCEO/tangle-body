@@ -1,0 +1,76 @@
+{
+ "scenes": [
+  {
+   "file": "scene_nylon_intact.json",
+   "label": "尼龍釣魚線 · 完好",
+   "label_en": "nylon fishing line · intact",
+   "line_zh": "尼龍釣魚線",
+   "line_en": "nylon fishing line",
+   "sub": "尼龍釣魚線（k = 3000 N/m），完好。結果：321 cm / 8 s。",
+   "sub_en": "nylon fishing line (k = 3000 N/m), intact. Result: 321 cm in 8 s."
+  },
+  {
+   "file": "scene_nylon_cut_FL_hip_ext.json",
+   "label": "尼龍釣魚線 · 2 s 剪斷左前髖伸線",
+   "label_en": "nylon fishing line · left-front hip extensor cut at 2 s",
+   "line_zh": "尼龍釣魚線",
+   "line_en": "nylon fishing line",
+   "sub": "尼龍釣魚線（k = 3000 N/m），2 s 剪斷左前髖伸線。結果：150 cm / 8 s。",
+   "sub_en": "nylon fishing line (k = 3000 N/m), left-front hip extensor cut at 2 s. Result: 150 cm in 8 s."
+  },
+  {
+   "file": "scene_nylon_cut_RR_knee.json",
+   "label": "尼龍釣魚線 · 2 s 剪斷右後膝兩條線",
+   "label_en": "nylon fishing line · both right-rear knee lines cut at 2 s",
+   "line_zh": "尼龍釣魚線",
+   "line_en": "nylon fishing line",
+   "sub": "尼龍釣魚線（k = 3000 N/m），2 s 剪斷右後膝兩條線。結果：79 cm / 8 s。",
+   "sub_en": "nylon fishing line (k = 3000 N/m), both right-rear knee lines cut at 2 s. Result: 79 cm in 8 s."
+  },
+  {
+   "file": "scene_nylon_push_20N.json",
+   "label": "尼龍釣魚線 · 2 s 側推 20 N × 0.15 s",
+   "label_en": "nylon fishing line · 20 N side push for 0.15 s at 2 s",
+   "line_zh": "尼龍釣魚線",
+   "line_en": "nylon fishing line",
+   "sub": "尼龍釣魚線（k = 3000 N/m），2 s 側推 20 N × 0.15 s。結果：84 cm / 8 s，跌倒。",
+   "sub_en": "nylon fishing line (k = 3000 N/m), 20 N side push for 0.15 s at 2 s. Result: 84 cm in 8 s, fell."
+  },
+  {
+   "file": "scene_nylon_rough.json",
+   "label": "尼龍釣魚線 · 崎嶇地面",
+   "label_en": "nylon fishing line · rough ground",
+   "line_zh": "尼龍釣魚線",
+   "line_en": "nylon fishing line",
+   "sub": "尼龍釣魚線（k = 3000 N/m），崎嶇地面。結果：78 cm / 8 s。",
+   "sub_en": "nylon fishing line (k = 3000 N/m), rough ground. Result: 78 cm in 8 s."
+  },
+  {
+   "file": "scene_dyneema_intact.json",
+   "label": "大力馬線 · 完好",
+   "label_en": "Dyneema braid · intact",
+   "line_zh": "大力馬線",
+   "line_en": "Dyneema braid",
+   "sub": "大力馬線（k = 30000 N/m），完好。結果：517 cm / 8 s，跌倒。",
+   "sub_en": "Dyneema braid (k = 30000 N/m), intact. Result: 517 cm in 8 s, fell."
+  },
+  {
+   "file": "scene_dyneema_cut_RR_knee.json",
+   "label": "大力馬線 · 2 s 剪斷右後膝兩條線",
+   "label_en": "Dyneema braid · both right-rear knee lines cut at 2 s",
+   "line_zh": "大力馬線",
+   "line_en": "Dyneema braid",
+   "sub": "大力馬線（k = 30000 N/m），2 s 剪斷右後膝兩條線。結果：313 cm / 8 s。",
+   "sub_en": "Dyneema braid (k = 30000 N/m), both right-rear knee lines cut at 2 s. Result: 313 cm in 8 s."
+  },
+  {
+   "file": "scene_soft_intact.json",
+   "label": "軟線 · 完好",
+   "label_en": "soft line · intact",
+   "line_zh": "軟線",
+   "line_en": "soft line",
+   "sub": "軟線（k = 300 N/m），完好。結果：-17 cm / 8 s。",
+   "sub_en": "soft line (k = 300 N/m), intact. Result: -17 cm in 8 s."
+  }
+ ]
+}

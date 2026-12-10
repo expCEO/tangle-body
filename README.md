@@ -16,3 +16,9 @@ An open research notebook: a frozen language model (Qwen2.5-3B) reads its body's
 Run: see the *Reproduce* section of the site. Ran on one free Google Colab T4 (≈ 22 min total GPU time for this chapter).
 
 Licences: text, data, figures, video — CC BY 4.0; code — MIT; three.js (`vendor/`) — MIT (see `vendor/THREE_LICENSE`).
+
+## Chapter 15 · Robot dog (tendon-driven quadruped)
+
+[expceo.github.io/tangle-body/dog/](https://expceo.github.io/tangle-body/dog/) · [English](https://expceo.github.io/tangle-body/en/dog/)
+
+A 3.3 kg MuJoCo quadruped with no motors on its legs: 16 spool motors in the torso pull hips and knees through elastic fishing-line tendons. CPG + line-length mapping + co-contraction + vestibular reflex, evolved per line stiffness (soft / nylon / Dyneema), tested with cut tendons, side pushes and rough ground. Code: `code/dog.py` (CPU only). Data: `data/dog/`.

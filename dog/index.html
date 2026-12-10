@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>人造狗：只用捲線馬達和魚線的四足機器人 · Tangle Body</title>
+<meta name="description" content="一隻 3.3 公斤的模擬四足機器人，腿上沒有任何馬達：16 個捲線馬達裝在軀幹上，用魚線拉動髖和膝。MuJoCo 真實剛體碰撞與彈性線模擬，比較軟線、尼龍、大力馬三種線材，並測試剪斷腱、側推和崎嶇地面。可互動 3D 回放、影片與原始數據。">
+<link rel="canonical" href="https://expceo.github.io/tangle-body/dog/">
+<link rel="alternate" hreflang="zh-Hant" href="https://expceo.github.io/tangle-body/dog/">
+<link rel="alternate" hreflang="en" href="https://expceo.github.io/tangle-body/en/dog/">
+<link rel="alternate" hreflang="x-default" href="https://expceo.github.io/tangle-body/en/dog/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tangle Body · expCEO">
+<meta property="og:title" content="人造狗：只用捲線馬達和魚線的四足機器人">
+<meta property="og:description" content="一隻 3.3 公斤的模擬四足機器人，腿上沒有任何馬達：16 個捲線馬達裝在軀幹上，用魚線拉動髖和膝。MuJoCo 真實剛體碰撞與彈性線模擬，比較軟線、尼龍、大力馬三種線材，並測試剪斷腱、側推和崎嶇地面。可互動 3D 回放、影片與原始數據。">
+<meta property="og:url" content="https://expceo.github.io/tangle-body/dog/">
+<meta property="og:image" content="https://expceo.github.io/tangle-body/media/dog-og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:video" content="https://expceo.github.io/tangle-body/media/dog.mp4">
+<meta property="article:published_time" content="2026-12-10">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="人造狗：只用捲線馬達和魚線的四足機器人">
+<meta name="twitter:description" content="一隻 3.3 公斤的模擬四足機器人，腿上沒有任何馬達：16 個捲線馬達裝在軀幹上，用魚線拉動髖和膝。MuJoCo 真實剛體碰撞與彈性線模擬，比較軟線、尼龍、大力馬三種線材，並測試剪斷腱、側推和崎嶇地面。可互動 3D 回放、影片與原始數據。">
+<meta name="twitter:image" content="https://expceo.github.io/tangle-body/media/dog-og.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js","three/addons/":"../vendor/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ScholarlyArticle", "headline": "人造狗：只用捲線馬達和魚線的四足機器人", "inLanguage": "zh-Hant", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "description": "一隻 3.3 公斤的模擬四足機器人，腿上沒有任何馬達：16 個捲線馬達裝在軀幹上，用魚線拉動髖和膝。MuJoCo 真實剛體碰撞與彈性線模擬，比較軟線、尼龍、大力馬三種線材，並測試剪斷腱、側推和崎嶇地面。可互動 3D 回放、影片與原始數據。", "url": "https://expceo.github.io/tangle-body/dog/", "image": "https://expceo.github.io/tangle-body/media/dog-og.png", "author": {"@type": "Organization", "name": "expCEO", "url": "https://github.com/expceo"}, "isPartOf": {"@type": "CreativeWorkSeries", "name": "新時代仿生學 / New-era Bionics"}, "keywords": "tendon-driven quadruped, robot dog, fishing line tendons, spool motor, MuJoCo, CPG, evolution strategies, bionics", "license": "https://creativecommons.org/licenses/by/4.0/"}, {"@type": "VideoObject", "name": "人造狗：只用捲線馬達和魚線的四足機器人", "description": "一隻 3.3 公斤的模擬四足機器人，腿上沒有任何馬達：16 個捲線馬達裝在軀幹上，用魚線拉動髖和膝。MuJoCo 真實剛體碰撞與彈性線模擬，比較軟線、尼龍、大力馬三種線材，並測試剪斷腱、側推和崎嶇地面。可互動 3D 回放、影片與原始數據。", "thumbnailUrl": "https://expceo.github.io/tangle-body/media/dog-poster.jpg", "uploadDate": "2026-12-10", "contentUrl": "https://expceo.github.io/tangle-body/media/dog.mp4", "duration": "PT26S"}, {"@type": "Dataset", "name": "Tendon-driven robot dog simulation results", "url": "https://expceo.github.io/tangle-body/data/dog/dog_result.json", "license": "https://creativecommons.org/licenses/by/4.0/"}]}</script>
+</head>
+<body>
+<header class="site"><a class="brand" href="../">纏繞體 Tangle Body</a>
+<nav><a href="#results">結果</a><a href="#design">設計</a><a href="#limits">限制</a><a href="../">纏繞體（第 14 章）</a><a href="../en/dog/">English</a></nav></header>
+<main>
+<article>
+<p class="meta">開放研究筆記 · 新時代仿生學系列 · 第 15 章 · 2026 年 12 月 10 日</p>
+<h1>人造狗：只用捲線馬達和魚線的四足機器人</h1>
+<p class="lede">靈巧手（dexterous hand）的經典做法是把馬達放在前臂，只負責「收線」，一根根魚線穿過骨頭上的導孔去拉手指。這一章把同樣極簡的結構放到一隻狗身上：16 個捲線馬達全裝在軀幹裡，腿上只有骨頭、關節彈簧和線。物理用 MuJoCo，碰撞、摩擦、線的彈性都是真的；步態用演化找出來。</p>
+<div id="viewer"></div>
+<p class="meta">上：可互動 3D 回放（拖動旋轉、滾輪縮放，下方切換場景）。金色細線是魚線，顏色越亮代表拉力越大；軀幹上的金色小輪是捲線馬達的出線口；青色圓環是腳和地面的接觸點；紅色是被剪斷的線；紅色箭頭是側推。</p>
+<div class="kpis">
+<div class="kpi"><b>40 cm/s</b><span>尼龍線，完好身體，8 秒不倒（約每秒一個身長）</span></div>
+<div class="kpi"><b>65 cm/s</b><span>大力馬線更快，但第 7.2 秒摔倒</span></div>
+<div class="kpi"><b>19 cm/s</b><span>剪斷左前髖的一條線後，不重新學習，照樣走、不倒</span></div>
+<div class="kpi"><b class="bad">0 / 3</b><span>三種線材都扛不住 20 N × 0.15 s 的側推</span></div>
+</div>
+<h2 id="design">設計：骨頭 + 彈簧 + 線</h2>
+<div class="layers">
+<div class="layer" style="--c:#8892a0"><b>骨架</b><p>軀幹 40 × 16 × 8 cm（2.2 kg）加頭（0.3 kg），四條腿各一節大腿、一節小腿（各 14 cm），全身 3.3 kg。每條腿三個關節：髖外展（被動，只有扭簧，讓腳略向外張開以加寬支撐面）、髖屈伸、膝。前膝向後彎、後膝向前彎。</p><span class="hz">MuJoCo 2 ms</span></div>
+<div class="layer" style="--c:#ffd166"><b>線</b><p>每條腿 4 根線：髖前、髖後、膝前、膝後，成兩對拮抗。膝線從軀幹出線，穿過髖軸心的導孔，盡量不帶動髖；膝部有 2.8 cm 的導輪當力臂。捲線馬達最大拉力 40 N。線<strong>只能拉不能推</strong>，鬆了力就是 0。</p><span class="hz">16 根</span></div>
+<div class="layer" style="--c:#38d6e8"><b>彈性</b><p>每根線是一根串聯彈簧：馬達把線收到目標長度，實際拉力 = 線剛度 k × 伸長量。比較三種 k：軟線 300 N/m、尼龍釣魚線 3,000 N/m、大力馬（超高分子量聚乙烯）30,000 N/m。關節本身還有扭簧（2.5 N·m/rad）。</p><span class="hz">k × 3</span></div>
+<div class="layer" style="--c:#ff7a59"><b>碰撞</b><p>腳、小腿、軀幹、頭都和地面有接觸與摩擦（摩擦係數 1.0），腿和腿之間也會撞。崎嶇地面是 24 條 6–18 mm 高的隨機橫條。</p><span class="hz">軟接觸</span></div>
+</div>
+<h3>控制：沒有大腦，只有節律和反射</h3>
+<p>這一章刻意不放語言模型，先回答一個更底層的問題：<strong>這麼簡單的機械，加上最簡單的控制，能不能走？</strong></p>
+<ul>
+<li><b>中央模式產生器（CPG）</b>：每條腿一個相位振盪器，對角小跑（左前和右後同相）。在關節空間產生「髖前後擺 + 往前擺時屈膝抬腳」。</li>
+<li><b>線長映射</b>：用幾何關係（每根線對每個關節的力臂，在站姿數值求出）把目標關節角換成 16 個收線長度。這和靈巧手的做法一樣，不需要任何力感測。</li>
+<li><b>共收縮</b>：每對拮抗線同時多收一段（tone），兩根一起繃緊 = 關節變硬。剛度的來源就是線本身的彈性。</li>
+<li><b>前庭反射</b>：每條腿只讀軀幹的傾斜（像內耳）。哪一側低了，那一側伸膝撐起；往前栽時四條腿都往前伸去接。</li>
+<li><b>演化</b>：前後腿各 6 個參數，加頻率、tone、兩個反射增益，共 14 個數。用演化策略（ES，32 個樣本 × 80 代）優化「8 秒前進距離 − 跌倒懲罰」，訓練時一半回合會被側推 15 N。三種線材各自演化。</li>
+</ul>
+<h2 id="results">結果</h2>
+<div class="tw"><table><thead><tr><th>線材</th><th>剛度 k</th><th>完好</th><th>剪 1 根髖線</th><th>剪 2 根膝線</th><th>側推 20 N</th><th>側推 40 N</th><th>崎嶇地面</th></tr></thead><tbody><tr><td>軟線</td><td>300 N/m</td><td>-2.1</td><td>-2.1</td><td>-2.1</td><td><span class="bad">-2.2 ✕2.4s</span></td><td><span class="bad">-3.9 ✕2.2s</span></td><td>-2.1</td></tr><tr><td>尼龍釣魚線</td><td>3,000 N/m</td><td>40.2</td><td>18.7</td><td>9.9</td><td><span class="bad">10.5 ✕2.5s</span></td><td><span class="bad">8.0 ✕2.3s</span></td><td>9.8</td></tr><tr><td>大力馬線</td><td>30,000 N/m</td><td><span class="bad">64.6 ✕7.2s</span></td><td>31.5</td><td>39.1</td><td><span class="bad">22.5 ✕2.5s</span></td><td><span class="bad">19.9 ✕2.3s</span></td><td><span class="bad">25.1 ✕6.8s</span></td></tr></tbody></table></div><p class="meta">單位：cm/s（8 秒平均前進速度）。✕ = 跌倒及跌倒時刻（軀幹傾斜超過 60° 或軀幹/頭碰地）。每種線用自己演化出來的步態；剪線和側推都在第 2 秒。</p>
+<h3>三個主要發現</h3>
+<p><b>1. 線太軟根本站不起來，太硬會跑到摔倒。</b>軟線（300 N/m）多收 3 cm 只多出 9 N 拉力，軀幹下沉 9 cm，演化只能找到「原地微微往後蹭」。尼龍線是甜區：40 cm/s、8 秒穩定。大力馬線剛度高十倍，演化找到更快的步態（65 cm/s），但它把「快」押到底，最後一秒摔倒——跌倒懲罰按剩餘時間算，在 7 秒處摔倒只扣一點分，演化就接受了這個交易。這是獎勵設計的教訓，不是線材的問題。</p>
+<p><b>2. 剪斷一兩根線，同一個步態不用重學也能繼續走。</b>尼龍狗剪斷左前髖伸線後速度掉一半（40 → 19 cm/s），剪斷右後膝的兩條線降到 10 cm/s，但都沒倒。大力馬狗剪斷後腿膝線還能走 39 cm/s。原因很樸素：關節扭簧和對側的線仍在，而且演化出來的步態本來就主要靠前腿拉——後腿髖擺幅接近 0，基本上是被拖著走的支撐腿。這也意味著「剪後腿」比「剪前腿」便宜。</p>
+<p><b>3. 側推是這個結構的死穴。</b>20 N 推 0.15 秒（側向衝量 3 N·s，約讓身體橫移 0.9 m/s），三種線材全部在推完約半秒內翻倒。原因在設計裡：髖外展只有被動彈簧，<em>沒有任何一根線能讓腳往側面跨一步</em>。真的狗被推時是靠側跨步接住身體。只有屈伸線的機器，再怎麼調步態也做不到。</p>
+<h2 id="video">影片</h2>
+<figure><video controls preload="metadata" playsinline poster="../media/dog-poster.jpg" src="../media/dog.mp4"></video>
+<figcaption>尼龍線狗：完好行走 → 剪斷左前髖伸線 → 側推 20 N。模擬時間 1×，MuJoCo 物理、three.js 渲染。</figcaption></figure>
+<h2 id="limits">誠實的限制</h2>
+<ul>
+<li><b>這是模擬。</b>MuJoCo 的接觸是「軟接觸」近似；真實魚線還有蠕變、遲滯、在導孔裡的摩擦（Capstan 效應），這裡都沒有。捲線馬達被理想化成「瞬間把線收到目標長度、最大 40 N」，沒有馬達動力學和電流限制。</li>
+<li><b>步態是開環的。</b>CPG 不看腳有沒有著地，反射只看軀幹傾斜。真實機器需要足底接觸或線張力回饋。</li>
+<li><b>演化會鑽漏洞。</b>大力馬狗「跑快然後在最後一秒摔倒」就是例子；後腿幾乎不擺也可能是同類現象。結果只代表這個獎勵函數下的最優，不是這個身體的能力上限。</li>
+<li><b>樣本小。</b>每個條件是一次確定性模擬，不是多次隨機試驗的平均。數字之間的小差異不要過度解讀。</li>
+</ul>
+<h3>下一步</h3>
+<p>最直接的一步是每條腿再加兩根<b>外展線</b>（24 根線），加上「往被推那一側跨步」的反射，看側推能扛到多少。其次是把線張力當成感測（線本身就是力感測器），做足底著地偵測，讓 CPG 變成閉環。再往後，才是把第 14 章的語言模型接上來：讓它說「往左轉、慢一點」，由 CPG 和反射去執行。</p>
+<h2 id="reproduce">復現</h2>
+<p>程式碼是單一檔案 <code>code/dog.py</code>（MuJoCo 模型由程式生成，所有尺寸、線剛度、馬達拉力都是參數）。在一般筆電 CPU 上跑，三種線材的演化加評估約 20 分鐘，不需要 GPU。原始結果在 <a href="../data/dog/dog_result.json"><code>data/dog/dog_result.json</code></a>。</p>
+<pre>pip install mujoco numpy
+python code/dog.py check          # 建模自檢：站立、每根線拉動方向
+python code/dog.py all --gens 80 --pop 32 --workers 4 --T 8 --out dog_out</pre>
+</article>
+</main>
+<footer>
+<p>纏繞體 Tangle Body · 新時代仿生學開放研究筆記 · <a href="https://github.com/expceo/tangle-body">GitHub</a></p>
+<p>模擬、數據與文字以 CC BY 4.0 釋出，程式碼以 MIT 釋出。物理引擎：MuJoCo（Apache 2.0）。three.js 以 MIT 授權隨附。</p>
+</footer>
+<script type="module">
+import { mountDog } from '../assets/dog_viewer.js';
+window.api = await mountDog(document.getElementById('viewer'), { base: '../data/dog/', capture: new URLSearchParams(location.search).has('capture') });
+</script>
+</body>
+</html>
