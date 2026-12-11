@@ -14,11 +14,15 @@ STEPS = [
                  "--sizes", "1000,4000,10000", "--regions", "24", "--seconds", "15", "--cut-at", "7"]),
     ("main_1.5b", ["run", "--model", "Qwen/Qwen2.5-1.5B-Instruct", "--modes", "closed,open",
                    "--sizes", "1000", "--regions", "24", "--seconds", "15", "--cut-at", "7", "--record", "none"]),
+    # 第 14.5 節：推理模型（思考模式），逐 token 記錄推理段與輸出段，網頁同步顯示。只在明確指定時跑：python loop_plan.py think_4b
+    ("think_4b", ["run", "--model", "Qwen/Qwen3-4B", "--think", "--modes", "closed",
+                  "--sizes", "1000", "--regions", "24", "--seconds", "15", "--cut-at", "7", "--record", "rectangle,beacons,hold"]),
 ]
+OPT_IN = {"think_4b"}
 only = sys.argv[1:]
 status = {}
 for name, args in STEPS:
-    if only and name not in only:
+    if (only and name not in only) or (not only and name in OPT_IN):
         continue
     os.makedirs(name, exist_ok=True)
     t0 = time.time()

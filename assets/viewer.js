@@ -25,6 +25,12 @@ export async function mountViewer(root, opts = {}) {
     <button type="button" class="tv-col">${T('著色：激活', 'Colour: activation')}</button>
     <button type="button" class="tv-reg" aria-pressed="false">${T('分區', 'Regions')}</button>
   </div>
+  <div class="tv-mind" hidden>
+    <div class="tv-mind-h"><b>${T('語言模型這一輪', 'LLM, this round')}</b><span class="tv-mind-stat"></span></div>
+    <div class="tv-mind-obs"></div>
+    <div class="tv-mind-think" aria-label="${T('推理', 'reasoning')}"></div>
+    <div class="tv-mind-ans"></div>
+  </div>
   <div class="tv-pick" role="group" aria-label="${T('場景', 'Scenes')}"></div>
   <p class="tv-desc"></p>`;
   const $ = s => root.querySelector(s);
@@ -164,6 +170,27 @@ export async function mountViewer(root, opts = {}) {
       const s = `t=${last.t}s  → [${last.target.map(v => v.toFixed(1)).join(', ')}]${last.note ? '  “' + last.note + '”' : ''}${last.done ? '  ✓ done' : ''}`;
       if (box.textContent !== s) box.textContent = s;
     } else if (last && last.raw) box.textContent = T('開環計畫：', 'open-loop plan: ') + last.raw.slice(0, 120);
+    drawMind(last, last ? t - last.t : 0);
+  }
+
+  // 推理與輸出 token：每一輪的觀測、推理段（灰）、輸出段（金），在這一秒內按真實生成順序逐 token 出現
+  let mindKey = '';
+  function drawMind(nt, u) {
+    const el = root.querySelector('.tv-mind');
+    const has = (S.notes || []).some(n => n.tokens);
+    el.hidden = !has; if (!has || !nt || !nt.tokens) return;
+    const N = nt.tokens.length, k = Math.min(N, Math.ceil(N * Math.min(1, u / 0.8)));
+    const key = nt.t + ':' + k; if (key === mindKey) return; mindKey = key;
+    const esc = x => x.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+    let th = '', an = '';
+    for (let i = 0; i < k; i++) { const [p, , isT] = nt.tokens[i]; const h = `<span class="tk">${esc(p)}</span>`; if (isT) th += h; else an += h; }
+    root.querySelector('.tv-mind-obs').textContent = (nt.prompt || '').slice(0, 300);
+    const thEl = root.querySelector('.tv-mind-think'); thEl.innerHTML = th || (nt.n_think ? '…' : T('（沒有推理段）', '(no reasoning)'));
+    thEl.scrollTop = thEl.scrollHeight;
+    root.querySelector('.tv-mind-ans').innerHTML = an;
+    const ms = nt.tokens[k - 1] ? nt.tokens[k - 1][1] : 0;
+    root.querySelector('.tv-mind-stat').textContent = T(`t=${nt.t}s · 推理 ${nt.n_think} tok · 輸出 ${nt.n_answer} tok · 已生成 ${k}/${N} · ${ms} ms（實際延遲 ${nt.latency_ms} ms）`,
+      `t=${nt.t}s · reasoning ${nt.n_think} tok · output ${nt.n_answer} tok · ${k}/${N} generated · ${ms} ms (actual latency ${nt.latency_ms} ms)`);
   }
 
   // 右上角放大圖：末端在 x–z 平面的軌跡（正視圖），灰點為真值航點，金環為 LLM 目標

@@ -67,3 +67,10 @@ footer{color:var(--mute);font-size:14px;padding-top:40px;padding-bottom:60px;bor
 .tv-pick button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;line-height:1.25;padding:6px 12px;text-align:left}
 .tv-pick button span{color:var(--mute);font-size:12px}
 .tv-desc{margin:0;padding:0 12px 12px;color:var(--mute);font-size:14px;max-width:none}
+.tv-mind{border-top:1px solid var(--line);padding:10px 12px;display:grid;gap:6px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace}
+.tv-mind-h{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-family:inherit}.tv-mind-h b{color:var(--ink)}
+.tv-mind-stat{color:var(--mute);font-variant-numeric:tabular-nums}
+.tv-mind-obs{color:var(--cyan)}
+.tv-mind-think{color:#9aa6b4;font-style:italic;max-height:9em;overflow-y:auto;white-space:pre-wrap;border-left:2px solid var(--line);padding-left:10px}
+.tv-mind-ans{color:var(--gold);white-space:pre-wrap;min-height:1.5em}
+.tv-mind .tk:last-child{background:#ffd16633;border-radius:2px}

@@ -259,20 +259,52 @@ def parse_json(s, fallback):
 
 
 class LLM:
-    def __init__(self, name):
+    """批次生成，並逐 token 記錄（推理段 <think>…</think> 與輸出段分開，每個 token 的生成時刻）。"""
+    def __init__(self, name, think=False):
         import torch
-        from transformers import AutoTokenizer, AutoModelForCausalLM
+        from transformers import AutoTokenizer, AutoModelForCausalLM, LogitsProcessor
         self.torch = torch
         self.tok = AutoTokenizer.from_pretrained(name); self.tok.padding_side = "left"
         self.model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float16).cuda().eval()
-        self.name = name
+        self.name = name; self.think = think; self.last_trace = []
+
+        class Clock(LogitsProcessor):
+            def __init__(s2): s2.t = []
+            def __call__(s2, ids, scores):
+                s2.t.append(time.time()); return scores
+        self.Clock = Clock
 
     def chat(self, convs, max_new=60):
-        txt = [self.tok.apply_chat_template(c, tokenize=False, add_generation_prompt=True) for c in convs]
+        kw = dict(enable_thinking=self.think) if "qwen3" in self.name.lower() else {}
+        txt = [self.tok.apply_chat_template(c, tokenize=False, add_generation_prompt=True, **kw) for c in convs]
         e = self.tok(txt, return_tensors="pt", padding=True).to("cuda")
+        clk = self.Clock(); t0 = time.time()
         with self.torch.no_grad():
-            g = self.model.generate(**e, max_new_tokens=max_new, do_sample=False)
-        return self.tok.batch_decode(g[:, e["input_ids"].shape[1]:], skip_special_tokens=True)
+            g = self.model.generate(**e, max_new_tokens=max_new + (640 if self.think else 0), do_sample=False,
+                                    logits_processor=[clk])
+        clk.t.append(time.time())
+        gen = g[:, e["input_ids"].shape[1]:]
+        outs, self.last_trace = [], []
+        stop = {self.tok.pad_token_id, self.tok.eos_token_id}
+        for row in gen.tolist():
+            toks, inside = [], False
+            for k, tid in enumerate(row):
+                if tid in stop:
+                    break
+                piece = self.tok.decode([tid], skip_special_tokens=False)
+                # 第 k 個 token 在第 k+1 次 logits 呼叫（或結束）時已經生成
+                ms = round((clk.t[min(k + 1, len(clk.t) - 1)] - t0) * 1000)
+                if "<think>" in piece:
+                    inside = True; continue
+                if "</think>" in piece:
+                    inside = False; continue
+                toks.append([piece, ms, 1 if inside else 0])
+            think = "".join(p for p, _, th in toks if th).strip()
+            ans = "".join(p for p, _, th in toks if not th).strip()
+            outs.append(ans)
+            self.last_trace.append(dict(think=think, answer=ans, tokens=toks, n_think=sum(th for *_, th in toks),
+                                        n_answer=sum(1 - th for *_, th in toks), latency_ms=round((clk.t[-1] - t0) * 1000)))
+        return outs
 
 
 class FakeLLM:
@@ -287,6 +319,9 @@ class FakeLLM:
             turn = sum(1 for x in c if x["role"] == "assistant")
             p = pts[min(turn, len(pts) - 1)] if pts else (0, 0, 0)
             out.append(json.dumps(dict(target=list(p), done=turn >= len(pts), note="fake")))
+        th = "The tip missed the target a bit, so I keep going to the next waypoint."
+        self.last_trace = [dict(think=th, answer=o, tokens=[[w + " ", 20 * k, 1] for k, w in enumerate(th.split())] +
+                                [[o, 400, 0]], n_think=len(th.split()), n_answer=1, latency_ms=420) for o in out]
         return out
 
 
@@ -377,11 +412,16 @@ def run_batch(bodyinfo, tasks, modes, llm, seconds, cut_at, cut_frac, seed, reco
                     parse_ok.append(len(nums) >= 3 and len(nums) % 3 == 0)
             if need:
                 outs = llm.chat([convs[i] for i in need])
-                for i, s in zip(need, outs):
+                trace = getattr(llm, "last_trace", None) or [None] * len(outs)
+                for i, s, tr in zip(need, outs, trace):
                     tg, dn, note, ok = parse_json(s, goals[i]); parse_ok.append(ok)
+                    prompt = convs[i][-1]["content"]
                     convs[i].append(dict(role="assistant", content=s.strip()))
                     goals[i] = np.clip(tg, -60, 60)
-                    notes[i].append(dict(t=sec_i, target=[round(v, 1) for v in goals[i].tolist()], note=note, done=dn))
+                    nt = dict(t=sec_i, target=[round(v, 1) for v in goals[i].tolist()], note=note, done=dn)
+                    if tr is not None:   # 完整記錄：這一輪看到的觀測、推理、輸出、逐 token 時刻
+                        nt.update(prompt=prompt, **tr)
+                    notes[i].append(nt)
                     if dn:
                         done[i] = True
             llm_time += time.time() - t0
@@ -477,6 +517,7 @@ def main():
     ap.add_argument("--babble", type=int, default=384)
     ap.add_argument("--model", default="Qwen/Qwen2.5-3B-Instruct")
     ap.add_argument("--fake-llm", action="store_true")
+    ap.add_argument("--think", action="store_true", help="推理模型（如 Qwen3）開啟思考模式，記錄推理 token")
     ap.add_argument("--seconds", type=int, default=12)
     ap.add_argument("--cut-at", type=int, default=5)
     ap.add_argument("--cut", type=float, default=0.3)
@@ -516,7 +557,7 @@ def main():
                 if dt > 2: break
         json.dump(res, open(a.out, "w"), indent=1); return
 
-    llm = FakeLLM() if a.fake_llm else LLM(a.model)
+    llm = FakeLLM() if a.fake_llm else LLM(a.model, think=a.think)
     modes = a.modes.split(",")
     rec_tasks = a.record.split(",")
     out = dict(model=llm.name, modes=modes, seconds=a.seconds, cut_at=a.cut_at, cut=a.cut, bodies=[], episodes=[], scenes=[])

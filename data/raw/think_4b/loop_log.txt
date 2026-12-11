@@ -1,0 +1,34 @@
+devices [CudaDevice(id=0)]  sizes [1000]
+[body n=1000] {"n_muscles": 1000, "regions": 24, "babble_samples": 384, "forward_err_mm": 0.74, "forward_spread_mm": 10.09, "workspace_mm": [[-1.4, 3.2], [-1.5, 2.2], [1.6, 33.8]], "residual_tip_speed_mm_s": 12.31, "prep_s": 12.8}
+  sec 1/15  llm 53.1s  sim 2.0s
+  sec 2/15  llm 106.1s  sim 2.5s
+  sec 3/15  llm 159.8s  sim 2.9s
+  sec 4/15  llm 214.6s  sim 3.3s
+  sec 5/15  llm 270.6s  sim 3.8s
+  sec 6/15  llm 327.9s  sim 4.2s
+  sec 7/15  llm 386.3s  sim 4.6s
+  sec 8/15  llm 445.0s  sim 5.0s
+  sec 9/15  llm 500.2s  sim 5.5s
+  sec 10/15  llm 555.2s  sim 5.9s
+  sec 11/15  llm 610.6s  sim 6.3s
+  sec 12/15  llm 665.8s  sim 6.7s
+  sec 13/15  llm 721.3s  sim 7.2s
+  sec 14/15  llm 776.9s  sim 7.6s
+  sec 15/15  llm 832.6s  sim 8.0s
+  n=1000 rectangle closed  ok  {"score_mm": 4.18, "scale_mm": 10.44, "rel": 0.4, "final_mm": 18.98}
+  n=1000 triangle  closed  ok  {"score_mm": 0.3, "scale_mm": 6.43, "rel": 0.046, "final_mm": 0.96}
+  n=1000 beacons   closed  ok  {"score_mm": 4.52, "scale_mm": 18.65, "rel": 0.242, "final_mm": 17.41}
+  n=1000 zigzag    closed  ok  {"score_mm": 0.48, "scale_mm": 17.08, "rel": 0.028, "final_mm": 0.1}
+  n=1000 hold      closed  ok  {"score_mm": 0.07, "scale_mm": 5.49, "rel": 0.012, "final_mm": 0.11}
+  n=1000 rectangle closed  cut {"score_mm": 7.82, "scale_mm": 10.44, "rel": 0.749, "final_mm": 2.67}
+  n=1000 triangle  closed  cut {"score_mm": 1.35, "scale_mm": 6.43, "rel": 0.209, "final_mm": 4.9}
+  n=1000 beacons   closed  cut {"score_mm": 2.37, "scale_mm": 18.65, "rel": 0.127, "final_mm": 4.54}
+  n=1000 zigzag    closed  cut {"score_mm": 3.38, "scale_mm": 17.08, "rel": 0.198, "final_mm": 1.91}
+  n=1000 hold      closed  cut {"score_mm": 5.96, "scale_mm": 5.49, "rel": 1.084, "final_mm": 13.82}
+  recorded scene {"name": "rectangle-1000-closed-ok", "frames": 750, "bytes": 5250000}
+  recorded scene {"name": "beacons-1000-closed-ok", "frames": 750, "bytes": 5250000}
+  recorded scene {"name": "hold-1000-closed-ok", "frames": 750, "bytes": 5250000}
+  recorded scene {"name": "rectangle-1000-closed-cut", "frames": 750, "bytes": 5250000}
+  recorded scene {"name": "beacons-1000-closed-cut", "frames": 750, "bytes": 5250000}
+  recorded scene {"name": "hold-1000-closed-cut", "frames": 750, "bytes": 5250000}
+done in 1027.8s

@@ -1,6 +1,48 @@
 {
  "scenes": [
   {
+   "name": "think4b-hold-1000-closed-ok",
+   "label": "推理模型 · 穩住一點 · 完好",
+   "label_en": "reasoning model · hold · intact",
+   "sub": "Qwen3-4B 思考模式，1,000 條肌肉閉環。下方面板逐 token 顯示每一輪的推理與輸出。",
+   "sub_en": "Qwen3-4B in thinking mode, 1,000 muscles, closed loop. The panel below streams each round's reasoning and output token by token."
+  },
+  {
+   "name": "think4b-hold-1000-closed-cut",
+   "label": "推理模型 · 穩住一點 · 第 7 秒剪 30%",
+   "label_en": "reasoning model · hold · 30% cut at 7 s",
+   "sub": "Qwen3-4B 思考模式，1,000 條肌肉閉環。下方面板逐 token 顯示每一輪的推理與輸出。",
+   "sub_en": "Qwen3-4B in thinking mode, 1,000 muscles, closed loop. The panel below streams each round's reasoning and output token by token."
+  },
+  {
+   "name": "think4b-rectangle-1000-closed-ok",
+   "label": "推理模型 · 長方形 · 完好",
+   "label_en": "reasoning model · rectangle · intact",
+   "sub": "Qwen3-4B 思考模式，1,000 條肌肉閉環。下方面板逐 token 顯示每一輪的推理與輸出。",
+   "sub_en": "Qwen3-4B in thinking mode, 1,000 muscles, closed loop. The panel below streams each round's reasoning and output token by token."
+  },
+  {
+   "name": "think4b-rectangle-1000-closed-cut",
+   "label": "推理模型 · 長方形 · 第 7 秒剪 30%",
+   "label_en": "reasoning model · rectangle · 30% cut at 7 s",
+   "sub": "Qwen3-4B 思考模式，1,000 條肌肉閉環。下方面板逐 token 顯示每一輪的推理與輸出。",
+   "sub_en": "Qwen3-4B in thinking mode, 1,000 muscles, closed loop. The panel below streams each round's reasoning and output token by token."
+  },
+  {
+   "name": "think4b-beacons-1000-closed-ok",
+   "label": "推理模型 · 信標 · 完好",
+   "label_en": "reasoning model · beacons · intact",
+   "sub": "Qwen3-4B 思考模式，1,000 條肌肉閉環。下方面板逐 token 顯示每一輪的推理與輸出。",
+   "sub_en": "Qwen3-4B in thinking mode, 1,000 muscles, closed loop. The panel below streams each round's reasoning and output token by token."
+  },
+  {
+   "name": "think4b-beacons-1000-closed-cut",
+   "label": "推理模型 · 信標 · 第 7 秒剪 30%",
+   "label_en": "reasoning model · beacons · 30% cut at 7 s",
+   "sub": "Qwen3-4B 思考模式，1,000 條肌肉閉環。下方面板逐 token 顯示每一輪的推理與輸出。",
+   "sub_en": "Qwen3-4B in thinking mode, 1,000 muscles, closed loop. The panel below streams each round's reasoning and output token by token."
+  },
+  {
    "name": "rectangle-1000-closed-ok",
    "label": "長方形 · 1,000 條",
    "sub": "LLM 閉環 · 完好",
